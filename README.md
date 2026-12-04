@@ -29,13 +29,26 @@ On macOS or Linux, you may need to use:
 python3 sitcheck.py -i {filename}
 ```
 
-## Configuration
+## Options
 
-Configuration can be managed through the command line. Use --help to view all arguments. 
+	-h, --help				| show this help message and exit
+	-i, --input INPUT			| CSV file containing the website addresses
+	-c, --column COLUMN			| name of the column with the addresses (default: found automatically)
+	-o, --output OUTPUT			| save the report to this file (.txt, .md, .json or .csv)
+	-f, --format {csv,json,md,text}		| report format (default: from the file extension               
+	--slow SLOW				| seconds before a site counts as slow (default 3)
+	-t, --timeout TIMEOUT			| seconds to wait for a response (default 10)
+	-r, --retries RETRIES			| extra attempts before a site counts as down (default 1)
+	--no-links				| skip the link checks (faster)
+	--max-links MAX_LINKS			| most links to check per site, 0 = all (default 100)
+	--internal-only				| only check links to the same website
+	-d, --delay DELAY			| seconds between requests to the same website (default 0.5)
+	-w, --workers WORKERS			| how many websites to check at the same time (default 4)
+	-q, --quiet				| don't show progress messages
+	--no-colour				| plain text, no colours
+	--no-banner				| don't show the banner
+	-V, --version				| show program's version number and exit
 
-## Output
-
-SitCheck prints the result of each request to the terminal, making it easy to see whether a website responded successfully or could not be reached. You can also use -o or --output with a filename to have it saved to either an txt, md, json, or csv file.
 
 ## Troubleshooting
 
